@@ -1,29 +1,25 @@
 class Solution {
     public void sortColors(int[] nums) {
-        int start = 0;
+        int low =0;
         int mid =0;
-        int last = nums.length-1;
-        while(mid<=last){
-            switch(nums[mid]){
-                case 0 :
-                int temp = nums[start];
-                nums[start] = nums[mid];
-                nums[mid] = temp;
-                start++;
+        int high = nums.length-1;
+        while(mid<=high){
+            if(nums[mid] == 0){
+                int temp = nums[low];
+                nums[low] = nums[mid];
+                nums[mid] = temp ;
+                low++;
                 mid++;
-                break;
-                case 1:
+            }
+            else if(nums[mid] == 1){
                 mid++;
-                break;
-                case 2 :
-                int temp_2 = nums[mid];
-                nums[mid] = nums[last];
-                nums[last] = temp_2;
-                last--;
-                break;
+            }else{
+                int temp1 = nums[mid] ;
+                nums[mid] = nums[high];
+                nums[high] = temp1;
+                high--;
             }
         }
-        
         
     }
 }
