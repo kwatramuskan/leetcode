@@ -1,9 +1,10 @@
 class Solution {
     public void sortColors(int[] nums) {
-       int low =0;
-       int mid = 0;
-       int high = nums.length-1;
-       while(mid<=high){
+        int n = nums.length;
+      int low = 0;
+      int mid =0;
+      int high = n-1;
+      for(int i =0;i<n ; i++){
         if(nums[mid]==0){
             int temp = nums[low];
             nums[low] = nums[mid];
@@ -12,14 +13,13 @@ class Solution {
             mid++;
         }else if(nums[mid]==1){
             mid++;
-
         }else{
             int temp2 = nums[mid];
             nums[mid] = nums[high];
             nums[high] = temp2;
             high--;
         }
-       }
+      }
         
     }
 } 
