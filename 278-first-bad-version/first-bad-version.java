@@ -5,7 +5,7 @@ public class Solution extends VersionControl {
     public int firstBadVersion(int n) {
         int left =1;
         int right =n;
-        while(left<right){
+        while(left<right){//very very imp 
             int mid = left+(right-left)/2;
             if(isBadVersion(mid)){
                 right=mid;
