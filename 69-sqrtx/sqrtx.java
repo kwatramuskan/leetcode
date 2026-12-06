@@ -8,12 +8,11 @@ class Solution {
             if((long)mid*mid==x){
                 return mid;
             }else if((long)mid*mid<x){
-                left = mid+1;
+                left =mid+1;
             }else{
-                right = mid-1;
+                right=mid-1;
             }
         }
         return right;
-        
     }
 }
