@@ -1,10 +1,10 @@
 class Solution {
     public int searchInsert(int[] nums, int target) {
-        int n = nums.length;
-        int left = 0;
-        int right = n-1;
+        int n =nums.length;
+        int left =0;
+        int right=n-1;
         while(left<=right){
-            int mid = (left+right)/2;
+            int mid =(left+right)/2;
             if(nums[mid]==target){
                 return mid;
             }else if(nums[mid]<target){
@@ -13,7 +13,7 @@ class Solution {
                 right = mid-1;
             }
         }
-        return left;//imp step by dry run 
+        return left;
 
         
     }
