@@ -1,24 +1,23 @@
 class Solution {
     public void setZeroes(int[][] matrix) {
-       int rows = matrix.length;
-       int columns = matrix[0].length;
-       boolean[] zeroRows = new boolean[rows];
-       boolean[] zeroColumns = new boolean[columns];
-       for(int i = 0 ; i<matrix.length ; i++){
-        for(int j = 0 ; j<matrix[0].length ; j++){
+      int n = matrix.length;
+      int m = matrix[0].length;
+      int row[] = new int[n];
+      int column [] = new int [m];
+      for(int i =0;i<n ;i++){
+        for(int j =0; j<m ;j++){
             if(matrix[i][j]==0){
-                zeroRows[i] = true;
-                zeroColumns[j] = true;
-
+                row[i]=1;
+                column[j]=1;
             }
         }
-       }
-       for(int i = 0 ; i<matrix.length ; i++){
-        for(int j = 0 ; j<matrix[0].length ; j++){
-            if(zeroRows[i]||zeroColumns[j]){
-                matrix[i][j]=0;
+      }
+      for(int i =0; i<n ;i++){
+        for(int j =0; j< m ;j++){
+            if(row[i]==1||column[j]==1){
+                matrix[i][j] = 0;
             }
         }
-       }
+      }
     }
 }
